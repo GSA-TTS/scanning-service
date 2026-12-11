@@ -10,6 +10,13 @@
   // autodiscoverFilter is set at runtime from .github/repos.txt
   // via the RENOVATE_AUTODISCOVER_FILTER env var in renovate.yml.
 
+  // npm 12 blocks fetching "remote" packages by default, which makes lockfile
+  // updates for new snyk releases fail with EALLOWREMOTE (#55). This applies to
+  // every managed repository.
+  "customEnvVariables": {
+    "npm_config_allow_remote": "all"
+  },
+
   // --- Onboarding PR customization ---
   "onboardingPrTitle": "Enable centralized scanning service",
   "onboardingConfigFileName": "renovate.json",
