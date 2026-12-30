@@ -77,6 +77,7 @@ Your repo's `renovate.json` can override any [Renovate setting](https://docs.ren
 ```
 
 - **Narrow the schedule** if you want updates only on certain days
+- **Override the default timezone** (`America/New_York`) in your `renovate.json` if needed
 - **Enable auto-merge** for low-risk updates if your test coverage warrants it (the org preset does NOT enable auto-merge centrally — teams opt in)
 - **Ignore specific packages** if you need to pin to a particular version temporarily
 - **Add custom grouping** for project-specific dependency sets
@@ -265,7 +266,7 @@ For each of the 14 controls covered by this component, your SSP should describe 
 A: Delete your `dependabot.yml` (Step 3) and disable Dependabot security updates (Step 4). This eliminates all Dependabot PRs. Dependabot *alerts* remain active — they're separate from PRs.
 
 **Q: Will Renovate create a flood of PRs?**
-A: No. The org preset limits to 5 concurrent PRs and 1 per hour. Related updates are grouped (e.g., all GitHub Actions patches in one PR). The schedule is weekday mornings only.
+A: No. The org preset limits to 5 concurrent PRs and 1 per hour. Related updates are grouped (e.g., all GitHub Actions patches in one PR). The schedule is weekday mornings only, before 7am Eastern.
 
 **Q: What about the 2-day cool-off period?**
 A: `minimumReleaseAge: "2 days"` means Renovate waits 2 calendar days after an upstream release before creating a PR. This avoids retracted or quickly-patched releases. Security vulnerability PRs bypass this delay.
