@@ -5,7 +5,11 @@ GSA-TTS/scanning-service
 GSA-TTS/pic-blm-cxworks
 GSA-TTS/pic-ce-data
 GSA-TTS/pic-ce-explorer
+GSA-TTS/pic-ce-explorer-support
+GSA-TTS/pic-demo-monorepo
+GSA-TTS/pic-portal-team
 GSA-TTS/pic-site
+GSA-TTS/pic-standards
 GSA-TTS/pic-team
 GSA-TTS/spiff-arena
 GSA-TTS/spiffworkflow-connector
