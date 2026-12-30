@@ -99,6 +99,13 @@
   ],
 
   // --- Scheduling & Throttling ---
+  // The central runner executes at 10:00 UTC on weekdays
+  // (.github/workflows/renovate.yml). Without a timezone, the schedules below
+  // are evaluated in UTC after that run and never match. Eastern puts 10:00
+  // UTC at 05:00 or 06:00 local, inside the weekday window and before 7am on
+  // Monday for consumer lockfile maintenance (CM-3: controlled change windows).
+  // Repos can override this in their own renovate.json.
+  "timezone": "America/New_York",
   "schedule": ["before 7am every weekday"],  // CM-3: controlled change windows
   "prConcurrentLimit": 5,
   "prHourlyLimit": 1
